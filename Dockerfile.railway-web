@@ -2,7 +2,8 @@ FROM node:22-alpine AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+ARG PNPM_VERSION=10.30.2
+RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
 
 # STAGE 1: Prune the monorepo
 FROM base AS builder
